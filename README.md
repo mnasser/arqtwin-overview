@@ -21,19 +21,11 @@ Construction teams struggle to confirm from photos whether a site matches its de
 
 The AI suggests a status for each element. A person always makes the final decision.
 
-```mermaid
-flowchart TD
-    A[360° site photo] --> C[Crop each building element]
-    B[BIM model] --> C
-    C --> D{Is the element in line of sight?}
-    D -- No --> E[Skip it]
-    D -- Yes --> F[Vision model suggests a status or answers not visible]
-    F --> G{Would it change the current status?}
-    G -- Yes --> H[Second model checks the result]
-    G -- No --> I[Person reviews and approves]
-    H --> I
-    I --> J[Published]
-```
+1. Each building element is cropped from the 360° site photo, using the BIM model.
+2. Elements that are not in the line of sight are skipped.
+3. A self-hosted vision model suggests a status, or answers "not visible".
+4. If the result would change the current status, a second model checks it.
+5. A person reviews and approves everything before it is published.
 
 ## What testing showed
 
